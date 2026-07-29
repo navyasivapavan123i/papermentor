@@ -1,0 +1,29 @@
+[project]
+name = "papermentor-backend"
+version = "0.1.0"
+description = "PaperMentor FastAPI backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.116.0",
+  "uvicorn>=0.35.0",
+  "sqlalchemy>=2.0.41",
+  "pydantic>=2.11.7",
+  "pydantic-settings>=2.10.1",
+  "python-multipart>=0.0.20",
+  "python-jose[cryptography]>=3.5.0",
+  "openai>=1.98.0",
+  "numpy>=2.3.2"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.1",
+  "httpx>=0.28.1"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
