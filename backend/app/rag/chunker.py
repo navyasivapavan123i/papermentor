@@ -10,12 +10,7 @@ class IntelligentChunker:
         self.splitter = RecursiveCharacterTextSplitter(
             chunk_size=settings.chunk_size,
             chunk_overlap=settings.chunk_overlap,
-            separators=["
-## ", "
-# ", "
-
-", "
-", " ", ""],
+            separators=["\n## ", "\n# ", "\n\n", "\n", " ", ""],
         )
 
     def chunk_with_section(self, sections: dict[str, str], metadata: dict[str, str]) -> list[dict]:

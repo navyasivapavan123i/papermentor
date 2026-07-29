@@ -126,5 +126,4 @@ class PaperService:
     async def _collect_paper_context(self, paper_id: int, db: AsyncSession) -> str:
         result = await db.execute(select(Chunk).where(Chunk.paper_id == paper_id))
         chunks = result.scalars().all()
-        return "
-".join(c.content for c in chunks[:30])
+        return "\n".join(c.content for c in chunks[:30])

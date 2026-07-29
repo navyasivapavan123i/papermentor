@@ -27,8 +27,7 @@ class PDFParser:
     def extract(self, file_path: str) -> ParsedPaper:
         with fitz.open(file_path) as doc:
             pages = [page.get_text("text") for page in doc]
-        full_text = "
-".join(pages)
+        full_text = "\n".join(pages)
 
         sections = self._split_sections(full_text)
         metadata = self._extract_metadata(file_path, full_text)
@@ -38,14 +37,12 @@ class PDFParser:
         lower = text.lower()
         sections: dict[str, str] = {}
         for idx, name in enumerate(self.section_candidates):
-            start = lower.find(f"
-{name}")
+            start = lower.find(f"\n{name}")
             if start == -1:
                 continue
             next_start = len(text)
             for next_name in self.section_candidates[idx + 1 :]:
-                pos = lower.find(f"
-{next_name}", start + 1)
+                pos = lower.find(f"\n{next_name}", start + 1)
                 if pos != -1:
                     next_start = min(next_start, pos)
             sections[name.title()] = text[start:next_start].strip()
