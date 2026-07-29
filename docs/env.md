@@ -1,0 +1,13 @@
+# Environment Variables
+
+## Backend
+- `DATABASE_URL`
+- `SECRET_KEY`
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
+- `OPENAI_EMBEDDING_MODEL`
+- `MAX_UPLOAD_SIZE_MB`
+- `ALLOWED_ORIGINS`
+
+## Frontend
+- `NEXT_PUBLIC_API_BASE_URL`
